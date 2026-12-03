@@ -132,6 +132,8 @@ cd ../..
 python3 -m unittest discover -s apps/api/memory_v2 -p 'test_*.py'
 ```
 
+The tests in `apps/api/tests` are live integration tests and are skipped unless `CORTEX_API_TEST_URL` is set. Only point them at a disposable Cortex instance; they create test records. Do not aim them at production data.
+
 Tag a validated release as `vX.Y.Z`; GitHub Actions runs the checks and publishes a release archive. Installed instances update only after a release is published.
 
 ## Data, privacy, and limits

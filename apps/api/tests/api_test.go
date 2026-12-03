@@ -3,22 +3,21 @@ package tests
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"testing"
 )
 
-var baseURL = "http://localhost:8090/api/v1"
+var baseURL string
 
 func TestMain(m *testing.M) {
-	os.Setenv("CORTEX_DATA_DIR", "/tmp/cortex-test-data")
-	os.MkdirAll("/tmp/cortex-test-data/workspaces", 0755)
-	os.MkdirAll("/tmp/cortex-test-data/evidence", 0755)
-	os.MkdirAll("/tmp/cortex-test-data/experience", 0755)
-	os.MkdirAll("/tmp/cortex-test-data/corpus", 0755)
-	os.MkdirAll("/tmp/cortex-test-data/policy", 0755)
-	os.MkdirAll("/tmp/cortex-test-data/audit", 0755)
+	baseURL = os.Getenv("CORTEX_API_TEST_URL")
+	if baseURL == "" {
+		fmt.Fprintln(os.Stderr, "CORTEX_API_TEST_URL unset; skipping live API integration tests.")
+		os.Exit(0)
+	}
 	os.Exit(m.Run())
 }
 
