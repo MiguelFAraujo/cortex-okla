@@ -25,6 +25,8 @@ jobs:
           python-version: "3.x"
       - name: Memory tests
         run: python -m unittest discover -s apps/api/memory_v2 -p 'test_*.py'
+      - name: Dictator MCP bridge tests
+        run: python -m unittest discover -s integrations/dictator -p 'test_*.py'
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: "22"

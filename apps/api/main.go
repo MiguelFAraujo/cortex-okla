@@ -528,7 +528,7 @@ func deleteWorkspace(w http.ResponseWriter, r *http.Request) {
 func healthCheck(w http.ResponseWriter, r *http.Request) {
 	respondJSON(w, 200, map[string]string{
 		"status":  "ok",
-		"version": "0.3.1",
+		"version": "0.4.0",
 		"product": "Cortex-OKLA",
 	})
 }

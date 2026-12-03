@@ -1,6 +1,6 @@
 # Skills e memória para LLMs locais — guia de implementação
 
-Este guia acompanha o Cortex-OKLA 0.3.1. O Cortex já oferece workspace de conhecimento e uma API de memória local com SQLite/FTS5, escopos, proveniência e busca. O carregador/orquestrador de skills ainda é responsabilidade do runtime do agente; o Cortex não executa automaticamente arquivos `SKILL.md`.
+Este guia acompanha o Cortex-OKLA 0.4.0. O Cortex já oferece workspace de conhecimento e uma API de memória local com SQLite/FTS5, escopos, proveniência e busca. O carregador/orquestrador de skills ainda é responsabilidade do runtime do agente; o Cortex não executa automaticamente arquivos `SKILL.md`.
 
 ## 1. Instalação
 

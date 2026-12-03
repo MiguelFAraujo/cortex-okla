@@ -77,7 +77,7 @@ export function HomeClient() {
           <Metric label="Duplicatas correlacionadas" value={cognitive.variants} />
           <Metric label="Aguardando revisão" value={cognitive.high_quality_canonicals} accent />
           <p className="col-span-2 text-zinc-600 sm:col-span-4">
-            Cortex-OKLA 0.3.1 · dados locais preservados · promoção somente após revisão
+            Cortex-OKLA 0.4.0 · dados locais preservados · promoção somente após revisão
           </p>
         </section>
       )}

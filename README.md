@@ -90,6 +90,10 @@ Run the importer with explicit database, manifest, snapshot directory and receip
 
 The API and UI provide knowledge and memory primitives; this release does **not** automatically discover, execute, or hot-load agent skills. Use the template under [`skills/template/SKILL.md`](skills/template/SKILL.md) and connect skills through the host agent/runtime (Open WebUI, Continue, or a custom Ollama client). The guide explains a safe retrieval pattern and how to keep skill instructions separate from untrusted memory content.
 
+## Dictator (Telegram for macOS) integration
+
+The optional [`Dictator MCP bridge`](integrations/dictator/cortex_memory_mcp.py) lets a Dictator agent read one fixed Cortex memory scope with a read-only token. It exposes only `status`, `search`, and `brief`; it does not send Telegram messages, run commands, or merge Dictator's own memory. Dictator remains a separate macOS app and must be configured by its owner. See [`docs/DICTATOR-INTEGRATION.md`](docs/DICTATOR-INTEGRATION.md) for the SSH-tunnel and MCP setup. The upstream Dictator source is not copied into this repository.
+
 ## Updates and rollback
 
 The installer enables `cortex-okla-update.timer`, which checks the latest GitHub Release daily (with a randomized delay), backs up `runtime/data`, checks out the released tag, rebuilds containers, and checks API health. If build/start/health fails, it returns to the previous source revision and rebuilds it. Secrets (`.env`, `config/`) and data (`runtime/`) are outside Git and are not overwritten.
@@ -130,6 +134,7 @@ cd apps/api && go test ./...
 cd ../web && npm ci && npm test && npm run lint && npm run build
 cd ../..
 python3 -m unittest discover -s apps/api/memory_v2 -p 'test_*.py'
+python3 -m unittest discover -s integrations/dictator -p 'test_*.py'
 ```
 
 The tests in `apps/api/tests` are live integration tests and are skipped unless `CORTEX_API_TEST_URL` is set. Only point them at a disposable Cortex instance; they create test records. Do not aim them at production data.
