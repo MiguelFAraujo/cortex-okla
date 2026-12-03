@@ -1,0 +1,11 @@
+data
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.exe
+cortex-api*
+bin
+.git
+__pycache__
+*.py[cod]

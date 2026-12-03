@@ -1,0 +1,53 @@
+services:
+  cortex-api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${CORTEX_BIND:-127.0.0.1}:${CORTEX_API_PORT:-8090}:8090"
+    environment:
+      PORT: "8090"
+      CORTEX_PORT: "8090"
+      CORTEX_LISTEN_ADDR: "0.0.0.0"
+      CORTEX_ALLOWED_ORIGINS: ${CORTEX_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      CORTEX_DATA_DIR: /data
+      CORTEX_MEMORY_DB: /data/memory.sqlite
+      CORTEX_MEMORY_ACCESS_FILE: /config/memory-access.json
+      CORTEX_MEMORY_ENGINE: /app/memory_v2/engine.py
+      CORTEX_MEMORY_PYTHON: /usr/bin/python3
+      CORTEX_CORPUS_DB: /data/cognitive.db
+      OMNIROUTE_BASE_URL: ${OMNIROUTE_BASE_URL:-http://host.docker.internal:11434/v1}
+      OMNI_API_KEY: ${OMNI_API_KEY:-local-only}
+      OMNI_MODEL: ${OMNI_MODEL:-qwen2.5:1.5b}
+    volumes:
+      - ./runtime/data:/data
+      - ./config:/config:ro
+      - ./imports:/imports:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8090/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    mem_limit: 512m
+
+  cortex-web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8090/api/v1}
+    restart: unless-stopped
+    ports:
+      - "${CORTEX_BIND:-127.0.0.1}:${CORTEX_WEB_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+    depends_on:
+      cortex-api:
+        condition: service_healthy
+    mem_limit: 512m
